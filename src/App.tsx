@@ -276,7 +276,7 @@ function App() {
           }}
         >
           <img
-            src="/WhatsApp Image 2026-11-08 at 11.36.08 AM.jpeg"
+            src="/Nonami-03.png"
             alt="NONAMI Logo"
           />
         </motion.a>
@@ -415,7 +415,6 @@ function App() {
                 />
               </div>
             </div>
-
             {/* Profile Index / Contents Overview */}
             <div className="profile-index-box" style={{ marginTop: '4rem', padding: '2.5rem', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
               <p className="eyebrow">COMPANY PROFILE 2026 / INDEX</p>
@@ -945,14 +944,21 @@ function App() {
               </div>
             </div>
 
-            <div className="regional-map-graphic" style={{ marginTop: '2rem' }}>
-              <img
-                src="/WhatsApp Image 2026-11-08 at 11.13.52 AM.jpeg"
-                alt="NONAMI Regional Presence Map"
-                loading="lazy"
-                style={{ width: '100%', maxHeight: '450px', objectFit: 'cover', borderRadius: '4px' }}
-              />
-            </div>
+            <div className="regional-map-graphic">
+  <img
+    src="/WhatsApp Image 2026-11-08 at 11.13.52 AM.jpeg"
+    alt="NONAMI Regional Presence Map"
+    loading="lazy"
+    style={{
+      display: 'block',
+      width: '100%',
+      height: 'auto',
+      maxHeight: 'none',
+      objectFit: 'contain',
+      borderRadius: '4px'
+    }}
+  />
+</div>
           </section>
 
           <section className="projects-section section-padding" id="projects">

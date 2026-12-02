@@ -94,6 +94,8 @@ img, video {
 .brand-logo {
   display: flex;
   align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
   color: var(--white);
   font-family: var(--font-heading);
   font-size: 24px;
@@ -102,8 +104,17 @@ img, video {
 }
 
 .brand-logo img {
-  height: 40px;
+  height: 65px !important;
+  width: auto !important;
+  max-width: none !important;
   object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .brand-logo img {
+    height: 100px !important;
+  }
 }
 
 .main-nav {
@@ -2021,5 +2032,69 @@ section {
 
   .expertise-three-columns .expertise-col-image img {
     height: 230px;
+  }
+}
+.nonami-logo {
+  display: block;
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+  background: transparent;
+}
+/* NONAMI LARGE HEADER LOGO */
+.brand-logo {
+  width: 500px !important;
+  min-width: 260px !important;
+  flex-shrink: 0;
+}
+
+.brand-logo img {
+  width: 100% !important;
+  height: 75px !important;
+  max-height: none !important;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .brand-logo {
+    width: 185px !important;
+    min-width: 185px !important;
+  }
+
+  .brand-logo img {
+    height: 55px !important;
+  }
+}
+/* ===== HEADER ALIGNMENT ===== */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-logo,
+.brand-logo img {
+  flex-shrink: 0;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+}
+
+.main-nav a,
+.header-social-links,
+.nav-contact {
+  display: flex;
+  align-items: center;
+}
+/* MOBILE CONTENT VISIBILITY FIX */
+@media (max-width: 900px) {
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
   }
 }
