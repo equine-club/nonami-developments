@@ -2073,3 +2073,11 @@ section {
     transition-duration: .01ms !important;
   }
 }
+.site-header {
+  min-height: auto !important;
+  padding: 8px 18px 10px !important;
+}
+
+.hero {
+  padding-top: 165px !important;
+}
