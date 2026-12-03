@@ -281,15 +281,7 @@ function App() {
           />
         </motion.a>
 
-        <button
-          type="button"
-          className="menu-toggle"
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((current) => !current)}
-        >
-          {menuOpen ? 'CLOSE −' : 'MENU +'}
-        </button>
+
 
         <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`}>
           {navItems.map((item) => (
