@@ -28,3 +28,5 @@ dist/
 .env.local
 .env.*.local
 public/Downloads/
+
+/public/'24 Video.mp4

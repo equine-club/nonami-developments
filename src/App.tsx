@@ -1,6 +1,26 @@
 import { useState, useEffect, useRef } from 'react'
 import type { FormEvent, ChangeEvent } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import {
+  Hotel,
+  Building2,
+  House,
+  Coffee,
+  Compass,
+  DraftingCompass,
+  FileCheck,
+  TrendingUp,
+  GraduationCap,
+  HeartPulse,
+  Trophy,
+  CalendarDays,
+  MapPin,
+  Play,
+  Pause,
+  Users,
+  Dumbbell,
+  Handshake
+} from 'lucide-react'
 import './App.css'
 type ModalVideoType = 'teaser' | 'sports' | 'hospitality' | 'equine' | null
 type SocialIconName = 'instagram' | 'facebook' | 'linkedin' | 'youtube'
@@ -40,33 +60,10 @@ function SocialIcon({ name }: { name: SocialIconName }) {
 
 const projects = [
   {
-    id: 'equine',
-    name: 'Equine',
-    category: 'Equestrian Sports & Club Management',
-    location: 'New Cairo & Amwaj, North Coast, Egypt',
-    headline: 'WHERE HORSEMANSHIP BECOMES A WAY OF LIFE.',
-    description:
-      'Equine is an equestrian destination connecting horses, riders, and a community united by a shared passion. Through professional training, responsible horse care, and thoughtfully curated riding experiences, Equine creates an environment where horsemanship becomes part of everyday life.',
-    video: true,
-  },
-  {
     id: 'platinum',
     name: 'Platinum Club',
     category: 'Sports, Wellness & Social Club',
     location: 'New Cairo, Egypt',
-  },
-  {
-    id: 'benghazi',
-    name: 'Al Ahly Benghazi',
-    category: 'Sports Consultancy; Full Sports Study & Design',
-    location: 'Benghazi, Libya',
-  },
-  {
-    id: 'uhc',
-    name: 'UHC / Under Study',
-    category: 'Social, Cultural & Sports Club; Design, Development & Operations',
-    location: 'Saudi Arabia',
-    status: 'Under Study',
   },
   {
     id: 'midan',
@@ -81,14 +78,22 @@ const projects = [
     location: 'Jeddah, Saudi Arabia',
   },
   {
-    id: 'khobar',
-    name: 'Al Khobar',
-    category: 'Full Sports Study & Design; in collaboration with Sumou Holding',
-    location: 'Al Khobar, Saudi Arabia',
+    id: 'uhc',
+    name: 'UHC',
+    category: 'Social, Cultural & Sports Club',
+    location: 'Saudi Arabia',
+    status: 'Under Study',
+    headline: 'UNDER STUDY',
+    description: 'A social, cultural, and sports club concept currently under study, covering design, development, and operations.',
   },
 ]
-
 const collaborations = [
+  {
+    name: 'TSC (The Sports Consultancy) x NONAMI',
+    tag: 'AL KHOBAR COLLABORATION',
+    logo: '/WhatsApp Image 2026-11-25 at 1.05.16 PM.jpeg',
+    partnership: 'Full Sports Study & Design in Al Khobar, Saudi Arabia.',
+  },
   {
     name: 'NONAMI x BXR LONDON / Under Study',
     tag: 'STRATEGIC PARTNERSHIP',
@@ -102,22 +107,31 @@ const collaborations = [
     partnership: 'Strategic regional sports implementation supporting new sports-investment opportunities, beginning with equestrian schools and academies in Saudi Arabia.',
   },
   {
-    name: 'SUMOU HOLDING x NONAMI',
-    tag: 'AL KHOBAR COLLABORATION',
-    logo: '/WhatsApp Image 2026-11-25 at 1.05.16 PM.jpeg',
-    partnership: 'Full Sports Study & Design in Al Khobar, Saudi Arabia.',
-  },
-  {
     name: 'KYND HOSPITALITY PARTNERSHIP',
     tag: 'HOSPITALITY CONCEPT',
     logo: '/WhatsApp Image 2026-11-25 at 1.08.19 PM (1).jpeg',
     partnership: 'Creating distinctive boutique hospitality and serviced living experiences.',
   },
 ]
-
 function App() {
   const appRef = useRef<HTMLDivElement | null>(null)
   const shouldReduceMotion = useReducedMotion()
+  const equineVideoRef = useRef<HTMLVideoElement | null>(null)
+const [equineVideoPlaying, setEquineVideoPlaying] = useState(false)
+
+const toggleEquineVideo = () => {
+  const video = equineVideoRef.current
+
+  if (!video) return
+
+  if (video.paused) {
+    video.play().catch(() => {
+      setEquineVideoPlaying(false)
+    })
+  } else {
+    video.pause()
+  }
+}
 
   useEffect(() => {
     const root = appRef.current
@@ -178,8 +192,9 @@ function App() {
     return () => observer.disconnect()
   }, [shouldReduceMotion])
   const [menuOpen, setMenuOpen] = useState(false)
+  const [aboutMenuOpen, setAboutMenuOpen] = useState(false)
   const [activeModal, setActiveModal] = useState<ModalVideoType>(null)
-  const [activeProject, setActiveProject] = useState<string | null>('equine')
+  const [activeProject, setActiveProject] = useState<string | null>('platinum')
   const [formNotice, setFormNotice] = useState('')
   const [formData, setFormData] = useState({
     name: '',
@@ -249,13 +264,11 @@ function App() {
   }
 
   const navItems = [
-    { label: 'About NONAMI', id: 'about' },
-    { label: 'Our Expertise', id: 'expertise' },
-    { label: 'Our Projects', id: 'projects' },
-    { label: 'Regional Presence', id: 'regional' },
-    { label: 'Our Collaborations', id: 'collaborations' },
-    { label: 'Company Profile 2026', id: 'company-profile' },
-  ]
+  { label: 'Expertise', id: 'expertise' },
+  { label: 'Portfolio', id: 'projects' },
+  { label: 'Global Reach', id: 'regional' },
+  { label: 'Partnerships', id: 'collaborations' },
+]
 
   return (
     <div className="app" ref={appRef}>
@@ -276,7 +289,7 @@ function App() {
           }}
         >
           <img
-            src="/Nonami-03.png"
+            src="/NONAMI_logo_white_HD_4800x1600.png"
             alt="NONAMI Logo"
           />
         </motion.a>
@@ -284,47 +297,99 @@ function App() {
 
 
         <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`}>
-          {navItems.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              onClick={(e) => {
-                e.preventDefault()
-                scrollTo(item.id)
-              }}
-            >
-              {item.label}
-            </a>
-          ))}
 
-          <div className="header-social-links">
-            <a href="https://www.instagram.com/thisisnonami/" target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram" className="social-icon-link" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '32px', height: '32px', color: 'inherit', textDecoration: 'none' }}>
-              <SocialIcon name="instagram" />
-            </a>
-            <a href="https://www.facebook.com/share/19mcTUhbzh/" target="_blank" rel="noreferrer" aria-label="Facebook" title="Facebook" className="social-icon-link" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '32px', height: '32px', color: 'inherit', textDecoration: 'none' }}>
-              <SocialIcon name="facebook" />
-            </a>
-            <a href="https://www.linkedin.com/company/thisisnonami/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn" className="social-icon-link">
-  <SocialIcon name="linkedin" />
-</a>
+  <div className={`nav-dropdown ${aboutMenuOpen ? 'is-open' : ''}`}>
+  <button
+    type="button"
+    className="nav-about-trigger"
+    aria-expanded={aboutMenuOpen}
+    onClick={() => setAboutMenuOpen((prev) => !prev)}
+  >
+    <span>ABOUT NONAMI</span>
+    <span className="dropdown-caret">⌄</span>
+  </button>
 
-<a href="https://www.youtube.com/@thisisnonami" target="_blank" rel="noreferrer" aria-label="YouTube" title="YouTube" className="social-icon-link">
-  <SocialIcon name="youtube" />
-</a>
-            
-          </div>
+  <div className="dropdown-panel">
+    <a href="#about" onClick={(e) => {
+      e.preventDefault()
+      scrollTo('about')
+      setAboutMenuOpen(false)
+      setMenuOpen(false)
+    }}>
+      About NONAMI
+    </a>
 
-          <a
-            href="#contact"
-            className="nav-contact"
-            onClick={(e) => {
-              e.preventDefault()
-              scrollTo('contact')
-            }}
-          >
-            Contact
-          </a>
-        </nav>
+    <a href="#purpose" onClick={(e) => {
+      e.preventDefault()
+      scrollTo('purpose')
+      setAboutMenuOpen(false)
+      setMenuOpen(false)
+    }}>
+      Vision, Mission & Core Values
+    </a>
+
+    <a href="#people-behind-success" onClick={(e) => {
+      e.preventDefault()
+      scrollTo('people-behind-success')
+      setAboutMenuOpen(false)
+      setMenuOpen(false)
+    }}>
+      People Behind Success
+    </a>
+
+    <a href="#company-profile" onClick={(e) => {
+      e.preventDefault()
+      scrollTo('company-profile')
+      setAboutMenuOpen(false)
+      setMenuOpen(false)
+    }}>
+      Company Profile 2026
+    </a>
+  </div>
+</div>
+ {navItems.map((item) => (
+  <a
+    key={item.id}
+    href={`#${item.id}`}
+    className="nav-text-link"
+    onClick={(e) => {
+      e.preventDefault()
+      scrollTo(item.id)
+      setAboutMenuOpen(false)
+      setMenuOpen(false)
+    }}
+  >
+    <span className="nav-label">{item.label}</span>
+  </a>
+))}
+  <div className="header-social-links">
+    <a href="https://www.instagram.com/thisisnonami/" target="_blank" rel="noreferrer" aria-label="Instagram" className="social-icon-link">
+      <SocialIcon name="instagram" />
+    </a>
+    <a href="https://www.facebook.com/share/19mcTUhbzh/" target="_blank" rel="noreferrer" aria-label="Facebook" className="social-icon-link">
+      <SocialIcon name="facebook" />
+    </a>
+    <a href="https://www.linkedin.com/company/thisisnonami/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="social-icon-link">
+      <SocialIcon name="linkedin" />
+    </a>
+    <a href="https://www.youtube.com/@thisisnonami" target="_blank" rel="noreferrer" aria-label="YouTube" className="social-icon-link">
+      <SocialIcon name="youtube" />
+    </a>
+  </div>
+
+  <a
+    href="#contact"
+    className="nav-contact"
+    onClick={(e) => {
+      e.preventDefault()
+      scrollTo('contact')
+      setAboutMenuOpen(false)
+      setMenuOpen(false)
+    }}
+  >
+    Contact
+  </a>
+</nav>
       </motion.header>
 
       <main>
@@ -336,35 +401,31 @@ function App() {
               }}
             />
 
-            <div className="hero-content">
-              <p className="hero-kicker">Nurturing places. Connecting People</p>
-              <h1>
-                Nurturing places.
-                <br />
-                Connecting <em>People</em>
-              </h1>
-              <p className="hero-statement">
-                We don't just develop places — we create communities around them.
-              </p>
-              <p className="hero-subtext">
-                Sports Management · Development · Hospitality
-              </p>
+           <div className="hero-content">
+ <h1 className="hero-title-refined">
+  <span>NURTURING PLACES.</span>
+  <span>CONNECTING</span>
+  <span className="hero-accent">PEOPLE</span>
+</h1>
 
-              <div className="hero-actions">
-                <button type="button" className="button button-light" onClick={() => setActiveModal('sports')}>
-                  <span>▶</span> Watch Sports Film
-                </button>
-                <button type="button" className="button button-outline-light" onClick={() => setActiveModal('hospitality')}>
-                  <span>▶</span> Watch Hospitality Film
-                </button>
-                <button type="button" className="button button-outline-light" onClick={() => setActiveModal('teaser')}>
-                  <span>▶</span> Watch Teaser
-                </button>
-                <button type="button" className="button button-outline-light" onClick={() => scrollTo('projects')}>
-                  Explore Our Communities <span>↓</span>
-                </button>
-              </div>
-            </div>
+  <p className="hero-statement">
+    We don't just develop places — we create communities around them.
+  </p>
+
+  <p className="hero-subtext">
+  01 SPORTS MANAGEMENT · 02 HOSPITALITY · 03 REAL ESTATE DEVELOPMENT
+</p>
+
+  <div className="hero-actions">
+    <button
+      type="button"
+      className="button button-outline-light"
+      onClick={() => scrollTo('projects')}
+    >
+      EXPLORE OUR COMMUNITIES <span>↓</span>
+    </button>
+  </div>
+</div>
 
             <div className="hero-bottom">
               <span>Egypt · Saudi Arabia · UAE · Libya</span>
@@ -380,24 +441,29 @@ function App() {
 
             <div className="about-container">
               <div className="about-intro">
-                <div>
-                  <p className="eyebrow">WELCOME TO OUR COMMUNITIES</p>
-                  <h2>
-                    WELCOME TO
-                    <br />
-                    <em>OUR COMMUNITIES.</em>
-                  </h2>
-                </div>
-                <p className="about-lead">
-                  NONAMI is a multidisciplinary platform bringing together sports management, development, and hospitality across Egypt, Saudi Arabia, the UAE, and Libya.
-                  <br />
-                  <br />
-                  We create and manage destinations where sport, place, experience, and community come together - from early-stage strategy and feasibility to design, development, operations, and long-term value creation.
-                  <br />
-                  <br />
-                  Our approach is rooted in thoughtful planning, strong partnerships, and people-centered experiences, creating places designed to perform, connect, and grow over time.
-                </p>
-              </div>
+  <div>
+    <p className="eyebrow">ABOUT NONAMI</p>
+    <h2>
+      WELCOME TO
+      <br />
+      <em>OUR COMMUNITIES.</em>
+    </h2>
+  </div>
+
+  <p className="about-lead">
+    NONAMI brings together Sports Management, Hospitality and Real Estate Development to create places people value.
+
+    <br />
+    <br />
+
+    From initial strategy and feasibility through design, development and operations, we connect specialist expertise with the way people live, move and belong.
+
+    <br />
+    <br />
+
+    Our work combines thoughtful planning, strong partnerships and a focus on lasting community value. Across Egypt and the MENA region.
+  </p>
+</div>
 
               <div className="about-image-wrap">
                 <img
@@ -407,24 +473,15 @@ function App() {
                 />
               </div>
             </div>
-            {/* Profile Index / Contents Overview */}
-            <div className="profile-index-box" style={{ marginTop: '4rem', padding: '2.5rem', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-              <p className="eyebrow">COMPANY PROFILE 2026 / INDEX</p>
-              <h3 style={{ fontSize: '1.5rem', marginBottom: '1.5rem', fontFamily: 'inherit' }}>IN THIS PROFILE</h3>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
-                <div onClick={() => scrollTo('about')} style={{ cursor: 'pointer' }}><strong>03</strong> Purpose & values</div>
-                <div onClick={() => scrollTo('about')} style={{ cursor: 'pointer' }}><strong>04</strong> Our leadership</div>
-                <div onClick={() => scrollTo('expertise')} style={{ cursor: 'pointer' }}><strong>04</strong> Our expertise</div>
-                <div onClick={() => scrollTo('projects')} style={{ cursor: 'pointer' }}><strong>04</strong> Our communities</div>
-                <div onClick={() => scrollTo('regional')} style={{ cursor: 'pointer' }}><strong>03</strong> Regional work</div>
-                <div onClick={() => scrollTo('collaborations')} style={{ cursor: 'pointer' }}><strong>4</strong> Collaborations</div>
-              </div>
-            </div>
-
+            
             {/* Our Purpose Section */}
-            <div className="purpose-section-block" style={{ marginTop: '5rem' }}>
+           <div
+  className="purpose-section-block"
+  id="purpose"
+  style={{ marginTop: '5rem' }}
+>
               <div className="section-topline" style={{ marginBottom: '2rem' }}>
-              s  <span>02 / OUR PURPOSE</span>
+                <span>02 / OUR PURPOSE</span>
                 <span>DESIGNED TO CONNECT. BUILT FOR LONG-TERM VALUE.</span>
               </div>
               
@@ -435,8 +492,10 @@ function App() {
                     To create destinations that connect people, performance, and place.
                   </h3>
                   <p className="vm-highlight" style={{ fontSize: '1rem', opacity: 0.85, fontWeight: 'normal' }}>
-                    To become a leading regional platform for sports management, development, and hospitality - creating integrated destinations that bring together community, experience, and long-term value.
-                  </p>
+To nurture places through integrated Sports Management,
+distinctive Hospitality experiences, and Real Estate Development —
+creating destinations that connect people, strengthen communities,
+and generate long-term value.                  </p>
                 </div>
                 <div className="vm-card">
                   <span className="eyebrow">OUR MISSION</span>
@@ -451,91 +510,165 @@ function App() {
             </div>
 
             <div className="values-heading" style={{ marginTop: '4rem' }}>
-              <div>
-                <p className="eyebrow">WHAT GUIDES US</p>
-                <h2>Core Principles</h2>
-              </div>
-            </div>
+  <div>
+    <p className="eyebrow">WHAT GUIDES US</p>
+    <h2>Our Pillars of Success</h2>
+  </div>
+</div>
 
-            <div className="values-grid">
-              <div className="value-card">
-                <span className="value-number">01</span>
-                <h3>Community-Centered Development</h3>
-                <p>
-                  Creating active destinations that encourage participation, connection, wellbeing, and belonging.
-                </p>
-              </div>
-              <div className="value-card">
-                <span className="value-number">02</span>
-                <h3>Strategic & Sustainable Growth</h3>
-                <p>
-                  Building long-term value through thoughtful planning, responsible growth, and strong partnerships.
-                </p>
-              </div>
-              <div className="value-card">
-                <span className="value-number">03</span>
-                <h3>Design with Purpose</h3>
-                <p>
-                  Connecting vision, design, and operational thinking to create viable, well-planned destinations.
-                </p>
-              </div>
-            </div>
+<div className="values-grid">
 
+  {/* 01 - COMMUNITY */}
+  <div className="value-card">
+    <svg
+      className="value-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      aria-hidden="true"
+    >
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+    </svg>
+
+    <h3>Community-Centered Development</h3>
+    <p>
+      Creating active destinations that encourage participation,
+      connection, wellbeing, and belonging.
+    </p>
+  </div>
+
+  {/* 02 - GROWTH */}
+  <div className="value-card">
+    <svg
+      className="value-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      aria-hidden="true"
+    >
+      <path d="M3 17l6-6 4 4 8-9" />
+      <path d="M15 6h6v6" />
+    </svg>
+
+    <h3>Strategic & Sustainable Growth</h3>
+    <p>
+      Building long-term value through thoughtful planning,
+      responsible growth, and strong partnerships.
+    </p>
+  </div>
+
+  {/* 03 - DESIGN */}
+  <div className="value-card">
+    <svg
+      className="value-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      aria-hidden="true"
+    >
+      <path d="m15 5 4 4M4 20l4.5-1 10-10a2.12 2.12 0 0 0-3-3l-10 10L4 20Z" />
+      <path d="m14 6 4 4" />
+    </svg>
+
+    <h3>Design with Purpose</h3>
+    <p>
+      Connecting vision, design, and operational thinking
+      to create viable, well-planned destinations.
+    </p>
+  </div>
+
+  {/* 04 - EXPERIENCE */}
+  <div className="value-card">
+    <svg
+      className="value-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      aria-hidden="true"
+    >
+      <path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z" />
+      <path d="m19 14 1.2 2.8L23 18l-2.8 1.2L19 22l-1.2-2.8L15 18l2.8-1.2L19 14Z" />
+    </svg>
+
+    <h3>Experience-Led Placemaking</h3>
+    <p>
+      Bringing hospitality, lifestyle, and human connection
+      into places people want to return to.
+    </p>
+  </div>
+
+</div>
             {/* Our Leadership Section */}
-            <div className="founders-heading" style={{ marginTop: '5rem' }}>
-              <span className="section-topline" style={{ display: 'block', marginBottom: '0.8rem' }}>
-                <span>03 / OUR LEADERSHIP</span>
-              </span>
-              <p className="eyebrow">SHARED VISION. COMPLEMENTARY EXPERTISE.</p>
-              <h2>
-                SHARED VISION. COMPLEMENTARY <em>EXPERTISE.</em>
-              </h2>
-            </div>
+<div
+  className="founders-heading"
+  id="people-behind-success"
+  style={{ marginTop: '5rem' }}
+>
+  <span className="section-topline" style={{ display: 'block', marginBottom: '0.8rem' }}>
+    <span>03 / OUR LEADERSHIP</span>
+  </span>
 
-            <div className="founders-grid">
-              <div className="founder-card">
-                <div className="founder-photo">
-                  <img
-                    src="/WhatsApp Image 2026-11-09 at 11.37.41 AM.jpeg"
-                    alt="Gasser Bahgat"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="founder-info">
-                  <div>
-                    <h3>GASSER BAHGAT</h3>
-                    <span>Board Member</span>
-                  </div>
-                </div>
-                <p className="founder-bio">
-                  Gasser Bahgat's career in real estate development began at Al Ahly Sabbour in 1995. His experience spans residential development, hospitality, leisure, branded residences, and sports, with leadership roles at Orientals for Urban Development, Madaar Development, and Melee.
-                  <br /><br />
-                  His expertise includes business planning, marketing, sales, and negotiation. He joined the Board of Platinum Club in 2021 and the Board of the Chamber of Real Estate Development in 2022, bringing a broad understanding of real estate and sports destinations to NONAMI.
-                </p>
-              </div>
+  <p className="eyebrow">SHARED VISION. COMPLEMENTARY EXPERTISE.</p>
 
-              <div className="founder-card">
-                <div className="founder-photo">
-                  <img
-                    src="/WhatsApp Image 2026-11-02 at 2.34.51 PM.jpeg"
-                    alt="Hala Gomaa"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="founder-info">
-                  <div>
-                    <h3>HALA GOMAA</h3>
-                    <span>Chief Development Officer</span>
-                  </div>
-                </div>
-                <p className="founder-bio">
-                  Hala Gomaa began her career as an architect in 2004, building multidisciplinary experience in architecture, project management, and real estate development. Her professional background includes Al Ahly Sabbour and development leadership at Melee, spanning residential, commercial, and other non-residential projects across Egypt's urban and coastal markets.
-                  <br /><br />
-                  Her work also covers feasibility studies, development consultancy, and strategic project advisory in Egypt and Saudi Arabia. An MBA complements her architectural background, connecting technical expertise with business planning and strategic decision-making across the development lifecycle.
-                </p>
-              </div>
-            </div>
-          </section>
+  <h2>
+    PEOPLE BEHIND <em>SUCCESS.</em>
+  </h2>
+</div>
+
+<div className="founders-grid">
+  <div className="founder-card">
+    <div className="founder-photo">
+      <img
+        src="/WhatsApp Image 2026-11-09 at 11.37.41 AM.jpeg"
+        alt="Gasser Bahgat"
+        loading="lazy"
+      />
+    </div>
+
+    <div className="founder-info">
+      <div>
+        <h3>GASSER BAHGAT</h3>
+        <span>Board Member</span>
+      </div>
+    </div>
+
+    <p className="founder-bio">
+      Gasser Bahgat's career in real estate development began at Al Ahly Sabbour in 1995. His experience spans residential development, hospitality, leisure, branded residences, and sports, with leadership roles at Orientals for Urban Development, Madaar Development, and Melee.
+      <br /><br />
+      His expertise includes business planning, marketing, sales, and negotiation. He joined the Board of Platinum Club in 2021 and the Board of the Chamber of Real Estate Development in 2022, bringing a broad understanding of real estate and sports destinations to NONAMI.
+    </p>
+  </div>
+
+  <div className="founder-card">
+    <div className="founder-photo">
+      <img
+        src="/WhatsApp Image 2026-11-02 at 2.34.51 PM.jpeg"
+        alt="Hala Gomaa"
+        loading="lazy"
+      />
+    </div>
+
+    <div className="founder-info">
+      <div>
+        <h3>HALA GOMAA</h3>
+        <span>Chief Development Officer</span>
+      </div>
+    </div>
+
+    <p className="founder-bio">
+      Hala Gomaa began her career as an architect in 2004, building multidisciplinary experience in architecture, project management, and real estate development. Her professional background includes Al Ahly Sabbour and development leadership at Melee, spanning residential, commercial, and other non-residential projects across Egypt's urban and coastal markets.
+      <br /><br />
+      Her work also covers feasibility studies, development consultancy, and strategic project advisory in Egypt and Saudi Arabia. An MBA complements her architectural background, connecting technical expertise with business planning and strategic decision-making across the development lifecycle.
+    </p>
+  </div>
+</div>
+</section>
 
           <section className="expertise-section section-padding" id="expertise">
             <div className="section-topline">
@@ -550,146 +683,308 @@ function App() {
             </div>
 
             {/* Detailed Sports Management & Development Focus Block */}
-            <div className="sports-focus-block" style={{ marginBottom: '4rem', padding: '2.5rem', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-              <span className="eyebrow">04 / OUR EXPERTISE / SPORTS MANAGEMENT & DEVELOPMENT</span>
-              <h3 style={{ fontSize: '1.8rem', margin: '0.8rem 0 1.2rem 0' }}>
-                CONNECTING PEOPLE <em>THROUGH SPORT.</em>
-              </h3>
-              <p className="about-lead" style={{ fontSize: '1.05rem', lineHeight: '1.7', marginBottom: '2rem' }}>
-                At NONAMI, sport is a catalyst for community, wellbeing, experience, and long-term value.<br /><br />
-                We develop and manage integrated sports destinations that connect strategy, planning, design, development, and operations with the way people live, move, meet, and belong.<br /><br />
-                From everyday participation to specialised sports environments, our approach creates destinations that are active, inclusive, sustainable, and built around people.
-              </p>
-              <div style={{ marginTop: '1.5rem' }}>
-                <p className="eyebrow" style={{ marginBottom: '1rem' }}>OUR FOCUS</p>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
-                  <div style={{ padding: '1rem', background: 'rgba(255,255,255,0.03)', borderLeft: '2px solid rgba(255,255,255,0.2)' }}>Social Sports Clubs</div>
-                  <div style={{ padding: '1rem', background: 'rgba(255,255,255,0.03)', borderLeft: '2px solid rgba(255,255,255,0.2)' }}>Equestrian Communities</div>
-                  <div style={{ padding: '1rem', background: 'rgba(255,255,255,0.03)', borderLeft: '2px solid rgba(255,255,255,0.2)' }}>Fitness & Wellness</div>
-                  <div style={{ padding: '1rem', background: 'rgba(255,255,255,0.03)', borderLeft: '2px solid rgba(255,255,255,0.2)' }}>Sports Investment & Partnerships</div>
-                </div>
-              </div>
-            </div>
+<div
+  className="sports-focus-block"
+  style={{
+    marginBottom: '4rem',
+    padding: '2.5rem',
+    background: 'rgba(255, 255, 255, 0.02)',
+    border: '1px solid rgba(2, 196, 206, 0.2)',
+  }}
+>
+  <span className="eyebrow">
+    01 / EXPERTISE / SPORTS MANAGEMENT
+  </span>
 
+  <h3 style={{ fontSize: '1.8rem', margin: '0.8rem 0 1.2rem 0' }}>
+    CONNECTING PEOPLE <em>THROUGH SPORT.</em>
+  </h3>
+
+  <p
+    className="about-lead"
+    style={{
+      fontSize: '1.05rem',
+      lineHeight: '1.7',
+      marginBottom: '2rem',
+    }}
+  >
+    At NONAMI, sport is a catalyst for community, wellbeing, experience, and long-term value.
+    <br /><br />
+    We develop and manage integrated sports destinations that connect strategy, planning, design, development, and operations with the way people live, move, meet, and belong.
+    <br /><br />
+    From everyday participation to specialised sports environments, our approach creates destinations that are active, inclusive, sustainable, and built around people.
+  </p>
+
+  <div style={{ marginTop: '1.5rem' }}>
+    <p className="eyebrow" style={{ marginBottom: '1rem' }}>
+      FOCUS AREAS
+    </p>
+
+    <div className="sports-focus-grid">
+
+      <div className="sports-focus-item">
+        <Users className="sports-focus-icon" />
+        <span>Social Sports Clubs</span>
+      </div>
+
+      <div className="sports-focus-item">
+        <Trophy className="sports-focus-icon" />
+        <span>Equestrian Communities</span>
+      </div>
+
+      <div className="sports-focus-item">
+        <Dumbbell className="sports-focus-icon" />
+        <span>Fitness & Wellness</span>
+      </div>
+
+      <div className="sports-focus-item">
+        <Handshake className="sports-focus-icon" />
+        <span>Sports Investment & Partnerships</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+            {/* Sports Consultancy / Selected Work */}
+<div
+  className="sports-consultancy-highlight"
+  style={{
+    marginTop: '2.5rem',
+    marginBottom: '4rem',
+    padding: '2rem',
+    background: 'rgba(255,255,255,0.03)',
+    border: '1px solid rgba(255,255,255,0.08)',
+    borderLeft: '3px solid #02C4CE',
+  }}
+>
+  <p className="eyebrow" style={{ marginBottom: '0.8rem' }}>
+    SPORTS CONSULTANCY / SELECTED WORK
+  </p>
+
+  <h4 style={{ fontSize: '1.4rem', margin: '0 0 0.6rem 0' }}>
+    AL AHLY BENGHAZI
+  </h4>
+
+  <p style={{ fontSize: '0.9rem', opacity: 0.65, margin: '0 0 1rem 0' }}>
+    BENGHAZI, LIBYA
+  </p>
+
+  <p style={{ fontSize: '1rem', lineHeight: '1.7', margin: 0, opacity: 0.85 }}>
+    Full Sports Study & Design, supporting the development of an integrated
+    sports destination.
+  </p>
+</div>
             {/* From Strategy to Operation Block */}
-            <div className="strategy-to-operation-block" style={{ marginBottom: '4rem', padding: '2.5rem', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-              <span className="eyebrow">05 / FROM STRATEGY TO OPERATION</span>
-              <h3 style={{ fontSize: '1.8rem', margin: '0.8rem 0 1.2rem 0' }}>
-                ONE CONNECTED <em>APPROACH.</em>
-              </h3>
-              <p className="about-lead" style={{ fontSize: '1.05rem', lineHeight: '1.7', marginBottom: '2rem' }}>
-                We develop integrated sports and social destinations through a complete process that connects feasibility, market insight, planning, design, development, and operations.
-              </p>
-              
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '2rem', marginTop: '2rem' }}>
-                <div>
-                  <p className="eyebrow" style={{ marginBottom: '1rem' }}>OUR SCOPE</p>
-                  <ul className="expertise-col-list" style={{ listStyle: 'none', padding: 0 }}>
-                    <li style={{ padding: '0.5rem 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>Feasibility & Market Studies</li>
-                    <li style={{ padding: '0.5rem 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>Sports Planning & Programming</li>
-                    <li style={{ padding: '0.5rem 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>Concept & Facility Design</li>
-                    <li style={{ padding: '0.5rem 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>Development Management</li>
-                    <li style={{ padding: '0.5rem 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>Operational Planning</li>
-                    <li style={{ padding: '0.5rem 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>Club & Venue Operations</li>
-                    <li style={{ padding: '0.5rem 0' }}>Sports Project Management</li>
-                  </ul>
-                </div>
+<div
+  className="strategy-to-operation-block"
+  style={{
+    marginBottom: '4rem',
+    padding: '2.5rem',
+    background: 'rgba(255, 255, 255, 0.03)',
+    border: '1px solid rgba(255, 255, 255, 0.08)',
+  }}
+>
+  <span className="eyebrow">05 / FROM STRATEGY TO OPERATION</span>
 
-                <div>
-                  <p className="eyebrow" style={{ marginBottom: '1rem' }}>WHAT GUIDES US</p>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                    <div>
-                      <strong style={{ display: 'block', marginBottom: '0.2rem' }}>Community-Centered Development</strong>
-                      <span style={{ fontSize: '0.9rem', opacity: 0.8 }}>Creating active destinations that encourage participation, connection, wellbeing, and belonging.</span>
-                    </div>
-                    <div>
-                      <strong style={{ display: 'block', marginBottom: '0.2rem' }}>Strategic & Sustainable Growth</strong>
-                      <span style={{ fontSize: '0.9rem', opacity: 0.8 }}>Building long-term value through thoughtful planning, responsible growth, and strong partnerships.</span>
-                    </div>
-                    <div>
-                      <strong style={{ display: 'block', marginBottom: '0.2rem' }}>Design with Purpose</strong>
-                      <span style={{ fontSize: '0.9rem', opacity: 0.8 }}>Connecting vision, design, and operational thinking to create viable, well-planned destinations.</span>
-                    </div>
-                    <div>
-                      <strong style={{ display: 'block', marginBottom: '0.2rem' }}>Experience-Led Placemaking</strong>
-                      <span style={{ fontSize: '0.9rem', opacity: 0.8 }}>Bringing hospitality, lifestyle, and human connection into places people want to return to.</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+  <h3 style={{ fontSize: '1.8rem', margin: '0.8rem 0 1.2rem 0' }}>
+    ONE CONNECTED <em>APPROACH.</em>
+  </h3>
 
-            {/* Detailed Hospitality Focus Block */}
-            <div className="hospitality-focus-block" style={{ marginBottom: '4rem', padding: '2.5rem', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-              <span className="eyebrow">06 / OUR EXPERTISE / HOSPITALITY</span>
-              <h3 style={{ fontSize: '1.8rem', margin: '0.8rem 0 1.2rem 0' }}>
-                EXPERIENCES SHAPED <em>AROUND PEOPLE.</em>
-              </h3>
-              <p className="about-lead" style={{ fontSize: '1.05rem', lineHeight: '1.7', marginBottom: '2rem' }}>
-                We create distinctive hospitality concepts where design, service, lifestyle, and sense of place come together to shape memorable experiences.<br /><br />
-                Every hospitality concept begins with a clear understanding of who it serves, how people live, and how the place should feel.<br /><br />
-                NONAMI develops hospitality experiences that connect thoughtful design with comfort, service, and a distinctive identity.
-              </p>
-              <div style={{ marginTop: '1.5rem' }}>
-                <p className="eyebrow" style={{ marginBottom: '1rem' }}>OUR FOCUS</p>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
-                  <div style={{ padding: '1rem', background: 'rgba(255,255,255,0.03)', borderLeft: '2px solid rgba(255,255,255,0.2)' }}>Boutique Hotels</div>
-                  <div style={{ padding: '1rem', background: 'rgba(255,255,255,0.03)', borderLeft: '2px solid rgba(255,255,255,0.2)' }}>Branded Residences</div>
-                  <div style={{ padding: '1rem', background: 'rgba(255,255,255,0.03)', borderLeft: '2px solid rgba(255,255,255,0.2)' }}>Serviced Living</div>
-                  <div style={{ padding: '1rem', background: 'rgba(255,255,255,0.03)', borderLeft: '2px solid rgba(255,255,255,0.2)' }}>Lifestyle Experiences</div>
-                </div>
-              </div>
-            </div>
+  <p
+    className="about-lead"
+    style={{
+      fontSize: '1.05rem',
+      lineHeight: '1.7',
+      marginBottom: '2rem',
+      maxWidth: '850px',
+    }}
+  >
+    We develop integrated sports and social destinations through a complete
+    process that connects feasibility, market insight, planning, design,
+    development, and operations.
+  </p>
 
-            {/* Detailed Development Management Focus Block */}
-            <div className="dev-management-focus-block" style={{ marginBottom: '5rem', padding: '2.5rem', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-              <span className="eyebrow">07 / OUR EXPERTISE / DEVELOPMENT MANAGEMENT</span>
-              <h3 style={{ fontSize: '1.8rem', margin: '0.8rem 0 1.2rem 0' }}>
-                DEVELOP WITH <em>PURPOSE.</em>
-              </h3>
-              <p className="about-lead" style={{ fontSize: '1.05rem', lineHeight: '1.7', marginBottom: '2rem' }}>
-                We manage the full development journey from vision and feasibility through design coordination, approvals, development, and delivery.<br /><br />
-                Our approach connects strategic planning, design management, and project coordination to transform opportunities into viable, well-planned destinations.
-              </p>
-              
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem', marginTop: '2rem' }}>
-                <div style={{ padding: '1.5rem', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
-                  <strong style={{ display: 'block', fontSize: '1.1rem', marginBottom: '0.5rem' }}>Strategic Planning & Visioning</strong>
-                  <span style={{ fontSize: '0.9rem', opacity: 0.8, lineHeight: '1.5' }}>Feasibility Analysis · Business Planning · Innovation & Visioning · Project Brief</span>
-                </div>
-                <div style={{ padding: '1.5rem', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
-                  <strong style={{ display: 'block', fontSize: '1.1rem', marginBottom: '0.5rem' }}>Team & Design Coordination</strong>
-                  <span style={{ fontSize: '0.9rem', opacity: 0.8, lineHeight: '1.5' }}>Concept Design Management · Design Development Oversight · Landscape, MEP & Specialist Consultant Coordination</span>
-                </div>
-                <div style={{ padding: '1.5rem', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
-                  <strong style={{ display: 'block', fontSize: '1.1rem', marginBottom: '0.5rem' }}>Regulatory & Pre-Construction</strong>
-                  <span style={{ fontSize: '0.9rem', opacity: 0.8, lineHeight: '1.5' }}>Planning & Regulatory Strategy · Permits & Approvals · Pre-Construction Readiness</span>
-                </div>
-                <div style={{ padding: '1.5rem', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
-                  <strong style={{ display: 'block', fontSize: '1.1rem', marginBottom: '0.5rem' }}>Sales & Marketing</strong>
-                  <span style={{ fontSize: '0.9rem', opacity: 0.8, lineHeight: '1.5' }}>Pricing & Positioning · Branding & Brochures · Launch Events · Client Engagement</span>
-                </div>
-              </div>
-            </div>
+  <div style={{ maxWidth: '850px', marginTop: '2rem' }}>
+  <p className="eyebrow" style={{ marginBottom: '1rem' }}>
+    Our Services
+  </p>
+
+  <ul
+    className="expertise-col-list"
+    style={{ listStyle: 'none', padding: 0, margin: 0 }}
+  >
+    <li>Feasibility & Market Studies</li>
+    <li>Sports Planning & Programming</li>
+    <li>Concept & Facility Design</li>
+    <li>Development Management</li>
+    <li>Operational Planning</li>
+    <li>Club & Venue Operations</li>
+    <li>Sports Project Management</li>
+  </ul>
+</div>
+</div>
+           {/* Detailed Hospitality Focus Block */}
+<section className="hospitality-focus-block">
+
+  <div className="hospitality-content">
+
+    <span className="eyebrow">02 / HOSPITALITY</span>
+
+    <h3 className="hospitality-title">
+      EXPERIENCES SHAPED
+      <em> AROUND PEOPLE.</em>
+    </h3>
+
+    <div className="hospitality-services">
+
+      <div className="hospitality-service">
+        <Hotel className="hospitality-icon" />
+        <h4>Boutique Hotels</h4>
+      </div>
+
+      <div className="hospitality-service">
+        <Building2 className="hospitality-icon" />
+        <h4>Branded Residences</h4>
+      </div>
+
+      <div className="hospitality-service">
+        <House className="hospitality-icon" />
+        <h4>Serviced Living</h4>
+      </div>
+
+      <div className="hospitality-service">
+        <Coffee className="hospitality-icon" />
+        <h4>Lifestyle Experiences</h4>
+      </div>
+
+    </div>
+
+    <details className="hospitality-expander">
+      <summary>
+        Explore Hospitality
+        <span>+</span>
+      </summary>
+
+      <div className="hospitality-details">
+        <p>
+          We create distinctive hospitality concepts where design,
+          service, lifestyle, and sense of place come together to
+          shape memorable experiences.
+        </p>
+
+        <p>
+          Every hospitality concept begins with a clear understanding
+          of who it serves, how people live, and how the place should feel.
+        </p>
+
+        <p>
+          NONAMI develops hospitality experiences that connect
+          thoughtful design with comfort, service, and a distinctive identity.
+        </p>
+      </div>
+    </details>
+
+  </div>
+
+  <div className="hospitality-loop">
+    <video
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="metadata"
+    >
+      <source
+        src="/WhatsApp%20Video%202026-11-08%20at%2012.12.45%20PM.mp4"
+        type="video/mp4"
+      />
+    </video>
+  </div>
+
+</section>
+            {/* Real Estate Development Focus Block */}
+
+<section className="real-estate-focus-block">
+
+  <div className="real-estate-content">
+
+    <span className="eyebrow">03 / REAL ESTATE DEVELOPMENT</span>
+
+    <h3 className="real-estate-title">
+      DEVELOP WITH
+      <em> PURPOSE.</em>
+    </h3>
+
+    <div className="real-estate-services">
+
+      <div className="real-estate-service">
+        <Compass className="real-estate-icon" />
+        <h4>Strategic Planning</h4>
+        <p>Feasibility Analysis · Business Planning · Project Visioning</p>
+      </div>
+
+      <div className="real-estate-service">
+        <DraftingCompass className="real-estate-icon" />
+        <h4>Design Coordination</h4>
+        <p>Concept Design · Design Development · Consultant Coordination</p>
+      </div>
+
+      <div className="real-estate-service">
+        <FileCheck className="real-estate-icon" />
+        <h4>Approvals & Readiness</h4>
+        <p>Planning Strategy · Regulatory Requirements · Permits & Approvals</p>
+      </div>
+
+      <div className="real-estate-service">
+        <TrendingUp className="real-estate-icon" />
+        <h4>Sales Support</h4>
+        <p>Pricing · Positioning · Marketing Materials · Client Engagement</p>
+      </div>
+
+    </div>
+
+    <details className="real-estate-expander">
+      <summary>
+        Explore Development Services
+        <span>+</span>
+      </summary>
+
+      <div className="real-estate-details">
+        <p>
+          We manage the development journey from initial vision
+          and feasibility through design coordination, approvals,
+          and delivery.
+        </p>
+
+        <p>
+          Our approach connects strategic planning, design management,
+          regulatory coordination, and commercial support to transform
+          opportunities into viable, well-planned destinations.
+        </p>
+      </div>
+    </details>
+
+  </div>
+
+</section>
 
             <div className="expertise-three-columns">
 
-  {/* 01 - SPORTS */}
+  {/* 01 - SPORTS MANAGEMENT */}
   <div className="expertise-col">
-    <span className="eyebrow">01 / SPORTS</span>
+    <span className="eyebrow">01 / SPORTS MANAGEMENT</span>
 
     <h3 className="expertise-col-title">
-      Sports Management & Development
+      Sports Management
     </h3>
 
-    <div className="expertise-col-image">
-      <img
-        src="/WhatsApp Image 2026-11-03 at 1.07.06 PM.jpeg"
-        alt="Sports"
-        loading="lazy"
-      />
-    </div>
-
+<div className="expertise-col-image">
+  <img
+    src="/WhatsApp Image 2026-11-03 at 1.07.06 PM.jpeg"
+    alt="Sports Management"
+    loading="lazy"
+  />
+</div>
     <p className="expertise-col-desc">
       Sport is a catalyst for community, wellbeing, experience, and long-term value.
     </p>
@@ -702,42 +997,12 @@ function App() {
     </ul>
   </div>
 
-
-  {/* 02 - DEVELOPMENT */}
+  {/* 02 - HOSPITALITY */}
   <div className="expertise-col">
-    <span className="eyebrow">02 / DEVELOPMENT</span>
+    <span className="eyebrow">02 / HOSPITALITY</span>
 
     <h3 className="expertise-col-title">
-      Development
-    </h3>
-
-    <div className="expertise-col-image">
-      <img
-        src="/WhatsApp Image 2026-11-03 at 1.27.11 PM.jpeg"
-        alt="Development"
-        loading="lazy"
-      />
-    </div>
-
-    <p className="expertise-col-desc">
-      We manage the full development journey from vision and feasibility through design coordination and delivery.
-    </p>
-
-    <ul className="expertise-col-list">
-      <li>Strategic Planning & Visioning</li>
-      <li>Team & Design Coordination</li>
-      <li>Regulatory Preparation</li>
-      <li>Sales & Marketing</li>
-    </ul>
-  </div>
-
-
-  {/* 03 - HOSPITALITY */}
-  <div className="expertise-col">
-    <span className="eyebrow">03 / HOSPITALITY</span>
-
-    <h3 className="expertise-col-title">
-      Hospitality Concepts
+      Hospitality
     </h3>
 
     <div className="expertise-col-image">
@@ -760,152 +1025,227 @@ function App() {
     </ul>
   </div>
 
+  {/* 03 - REAL ESTATE DEVELOPMENT */}
+  <div className="expertise-col">
+    <span className="eyebrow">03 / REAL ESTATE DEVELOPMENT</span>
+
+    <h3 className="expertise-col-title">
+      Real Estate Development
+    </h3>
+
+    <div className="expertise-col-image">
+      <img
+        src="/WhatsApp Image 2026-11-03 at 1.27.11 PM.jpeg"
+        alt="Real Estate Development"
+        loading="lazy"
+      />
+    </div>
+
+    <p className="expertise-col-desc">
+      We guide the development journey from strategic vision and planning through design coordination, approvals, and sales support.
+    </p>
+
+    <ul className="expertise-col-list">
+      <li>Strategic Planning & Visioning</li>
+      <li>Team & Design Coordination</li>
+      <li>Regulatory Preparation & Approvals</li>
+      <li>Sales Support</li>
+    </ul>
+  </div>
+
 </div>
           </section>
 
-          {/* Detailed Equine Community Focus Block */}
-          <section className="equine-community-section section-padding" style={{ padding: '4rem 2rem', background: 'rgba(255, 255, 255, 0.02)', borderTop: '1px solid rgba(255, 255, 255, 0.06)' }}>
-            <div className="section-topline">
-              <span>08 / OUR COMMUNITIES</span>
-              <span>EQUINE DESTINATION</span>
-            </div>
-            <div style={{ maxWidth: '800px', marginTop: '1.5rem' }}>
-              <p className="eyebrow">NEW CAIRO & AMWAJ, NORTH COAST, EGYPT · EQUESTRIAN SPORTS & CLUB MANAGEMENT</p>
-              <h2 style={{ fontSize: '2.2rem', margin: '1rem 0 1.5rem 0' }}>
-                WHERE HORSEMANSHIP <br /><em>BECOMES A WAY OF LIFE.</em>
-              </h2>
-              <p className="about-lead" style={{ fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '2rem' }}>
-                Equine is an equestrian destination connecting horses, riders, and a community united by a shared passion.<br /><br />
-                Through professional training, responsible horse care, and thoughtfully curated riding experiences, Equine creates an environment where horsemanship becomes part of everyday life.
-              </p>
-              <button
-                type="button"
-                className="button button-light"
-                onClick={() => setActiveModal('equine')}
-              >
-                <span>▶</span> Watch Equine Film
-              </button>
-            </div>
-          </section>
+          {/* EQUINE — COMMUNITY SECTION */}
 
-          {/* Equine Riding, Care & Community Block */}
-          <section className="equine-details-section section-padding" style={{ padding: '4rem 2rem', background: 'rgba(255, 255, 255, 0.03)', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
-            <div className="section-topline">
-              <span>09 / EQUINE / RIDING, CARE & COMMUNITY</span>
-              <span>A PLACE TO RIDE, CONNECT, AND BELONG.</span>
-            </div>
-            
-            <h2 style={{ fontSize: '2rem', margin: '1rem 0 2rem 0' }}>
-              A PLACE TO RIDE, <em>CONNECT, AND BELONG.</em>
-            </h2>
+<section
+  className="equine-community-section equine-details-section"
+  id="equine"
+>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem', marginBottom: '3rem' }}>
-              <div style={{ padding: '1.5rem', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
-                <strong style={{ display: 'block', fontSize: '1.1rem', marginBottom: '0.5rem' }}>Riding & Training</strong>
-                <span style={{ fontSize: '0.9rem', opacity: 0.8, lineHeight: '1.5' }}>Programmes supporting beginners, juniors, and experienced riders, with personalised coaching and progressive development.</span>
-              </div>
-              <div style={{ padding: '1.5rem', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
-                <strong style={{ display: 'block', fontSize: '1.1rem', marginBottom: '0.5rem' }}>Horse Care</strong>
-                <span style={{ fontSize: '0.9rem', opacity: 0.8, lineHeight: '1.5' }}>Boarding, grooming, veterinary, and farrier services, supported by daily welfare standards.</span>
-              </div>
-              <div style={{ padding: '1.5rem', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
-                <strong style={{ display: 'block', fontSize: '1.1rem', marginBottom: '0.5rem' }}>Sport & Performance</strong>
-                <span style={{ fontSize: '0.9rem', opacity: 0.8, lineHeight: '1.5' }}>Preparation for show jumping, dressage, and endurance, developing the partnership between horse and rider.</span>
-              </div>
-              <div style={{ padding: '1.5rem', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
-                <strong style={{ display: 'block', fontSize: '1.1rem', marginBottom: '0.5rem' }}>Events & Experiences</strong>
-                <span style={{ fontSize: '0.9rem', opacity: 0.8, lineHeight: '1.5' }}>Equestrian competitions, private gatherings, and community experiences.</span>
-              </div>
-            </div>
+  <div className="section-topline">
+    <span>08 / OUR COMMUNITIES</span>
+    <span>EQUINE DESTINATION</span>
+  </div>
 
-            <div style={{ marginTop: '3rem' }}>
-              <p className="eyebrow" style={{ marginBottom: '1.5rem' }}>EQUINE DESTINATIONS</p>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
-                <div style={{ padding: '2rem', background: 'rgba(255,255,255,0.02)', borderLeft: '3px solid rgba(255,255,255,0.3)' }}>
-                  <h3 style={{ fontSize: '1.3rem', marginBottom: '0.8rem' }}>New Cairo · Platinum Club</h3>
-                  <p style={{ opacity: 0.85, fontSize: '0.95rem', lineHeight: '1.6' }}>Everyday riding, professional training, and competitions, with facilities for riders at different levels.</p>
-                </div>
-                <div style={{ padding: '2rem', background: 'rgba(255,255,255,0.02)', borderLeft: '3px solid rgba(255,255,255,0.3)' }}>
-                  <h3 style={{ fontSize: '1.3rem', marginBottom: '0.8rem' }}>Amwaj · North Coast</h3>
-                  <p style={{ opacity: 0.85, fontSize: '0.95rem', lineHeight: '1.6' }}>Beach riding, beachside competitions, and a relaxed coastal setting for riders and guests.</p>
-                </div>
-              </div>
-            </div>
-          </section>
+  {/* INTRODUCTION */}
 
-          {/* Our Projects & Communities Overview Block */}
-          <section className="projects-overview-section section-padding" style={{ padding: '4rem 2rem', background: 'rgba(255, 255, 255, 0.02)', borderTop: '1px solid rgba(255, 255, 255, 0.06)' }}>
-            <div className="section-topline">
-              <span>10 / OUR PROJECTS & COMMUNITIES</span>
-              <span>PLACES TO PARTICIPATE. CONNECT. BELONG.</span>
-            </div>
-            
-            <h2 style={{ fontSize: '2rem', margin: '1rem 0 1.5rem 0' }}>
-              PLACES TO PARTICIPATE. <br /><em>CONNECT. BELONG.</em>
-            </h2>
-            <p className="about-lead" style={{ fontSize: '1.05rem', lineHeight: '1.7', marginBottom: '3rem', maxWidth: '800px' }}>
-              Through thoughtfully planned social sports clubs, equestrian spaces, and wellness facilities, we bring together movement, hospitality, and meaningful connections.
-            </p>
+  <div className="equine-intro">
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem', marginBottom: '3rem' }}>
-              <div style={{ padding: '2rem', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                <span className="eyebrow" style={{ marginBottom: '0.5rem', display: 'block' }}>01</span>
-                <h3 style={{ fontSize: '1.4rem', marginBottom: '0.5rem' }}>MIDAN CLUB</h3>
-                <span style={{ fontSize: '0.9rem', opacity: 0.7, display: 'block', marginBottom: '1rem' }}>Saudi Arabia</span>
-                <p style={{ fontSize: '0.95rem', opacity: 0.85 }}>Social Sports & Multi-Sport Community</p>
-              </div>
+    <p className="eyebrow">
+      NEW CAIRO & AMWAJ, NORTH COAST, EGYPT
+    </p>
 
-              <div style={{ padding: '2rem', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                <span className="eyebrow" style={{ marginBottom: '0.5rem', display: 'block' }}>02</span>
-                <h3 style={{ fontSize: '1.4rem', marginBottom: '0.5rem' }}>PLATINUM CLUB</h3>
-                <span style={{ fontSize: '0.9rem', opacity: 0.7, display: 'block', marginBottom: '1rem' }}>New Cairo, Egypt</span>
-                <p style={{ fontSize: '0.95rem', opacity: 0.85 }}>Sports, Wellness & Social Club</p>
-              </div>
-            </div>
-          </section>
+    <h2>
+      WHERE HORSEMANSHIP
+      <br />
+      <em>BECOMES A WAY OF LIFE.</em>
+    </h2>
 
-          {/* Selected Regional Sports & Club Projects Block */}
-          <section className="regional-projects-section section-padding" style={{ padding: '4rem 2rem', background: 'rgba(255, 255, 255, 0.03)', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
-            <div className="section-topline">
-              <span>11 / SELECTED REGIONAL SPORTS & CLUB PROJECTS</span>
-              <span>REGIONAL INSIGHT. LOCAL PURPOSE.</span>
-            </div>
+    <p className="equine-intro-text">
+      Equine brings horses, riders, and a passionate community
+      together through professional training, responsible horse
+      care, sport, and memorable riding experiences.
+    </p>
 
-            <h2 style={{ fontSize: '2rem', margin: '1rem 0 1.5rem 0' }}>
-              REGIONAL INSIGHT. <br /><em>LOCAL PURPOSE.</em>
-            </h2>
-            <p className="about-lead" style={{ fontSize: '1.05rem', lineHeight: '1.7', marginBottom: '3rem', maxWidth: '800px' }}>
-              Across the region, NONAMI contributes to sports and social destinations through consultancy, planning, design, development, and operational mandates.
-            </p>
+  </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '2rem', marginBottom: '3rem' }}>
-              <div style={{ padding: '2rem', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                <h3 style={{ fontSize: '1.3rem', marginBottom: '0.5rem' }}>KAFD CLUB</h3>
-                <span style={{ fontSize: '0.9rem', opacity: 0.7, display: 'block', marginBottom: '1rem' }}>Jeddah, Saudi Arabia</span>
-                <p style={{ fontSize: '0.95rem', opacity: 0.85 }}>Club Operations & Management</p>
-              </div>
+  {/* EQUINE VIDEO */}
 
-              <div style={{ padding: '2rem', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                <h3 style={{ fontSize: '1.3rem', marginBottom: '0.5rem' }}>AL AHLY BENGHAZI</h3>
-                <span style={{ fontSize: '0.9rem', opacity: 0.7, display: 'block', marginBottom: '1rem' }}>Benghazi, Libya</span>
-                <p style={{ fontSize: '0.95rem', opacity: 0.85 }}>Sports Consultancy · Full Sports Study & Design</p>
-              </div>
+  <div className="equine-media-section">
 
-              <div style={{ padding: '2rem', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                <h3 style={{ fontSize: '1.3rem', marginBottom: '0.5rem' }}>AL KHOBAR</h3>
-                <span style={{ fontSize: '0.9rem', opacity: 0.7, display: 'block', marginBottom: '1rem' }}>Al Khobar, Saudi Arabia</span>
-                <p style={{ fontSize: '0.95rem', opacity: 0.85, marginBottom: '0.5rem' }}>Full Sports Study & Design</p>
-                <span style={{ fontSize: '0.85rem', opacity: 0.6, fontStyle: 'italic' }}>In collaboration with Sumou Holding.</span>
-              </div>
+    <div className="equine-video-wrapper">
 
-              <div style={{ padding: '2rem', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                <h3 style={{ fontSize: '1.3rem', marginBottom: '0.5rem' }}>UHC / UNDER STUDY</h3>
-                <span style={{ fontSize: '0.9rem', opacity: 0.7, display: 'block', marginBottom: '1rem' }}>Saudi Arabia</span>
-                <p style={{ fontSize: '0.95rem', opacity: 0.85 }}>Social, Cultural & Sports Club <br />Design · Development · Operations</p>
-              </div>
-            </div>
-          </section>
+      <video
+        ref={equineVideoRef}
+        className="equine-video"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster="/WhatsApp Image 2026-11-03 at 1.07.05 PM.jpeg"
+        onPlay={() => setEquineVideoPlaying(true)}
+        onPause={() => setEquineVideoPlaying(false)}
+      >
+        <source
+          src="/WhatsApp Video 2026-11-08 at 11.56.17 AM.mp4"
+          type="video/mp4"
+        />
 
+        Your browser does not support the video element.
+      </video>
+
+      <button
+        type="button"
+        className="equine-video-control"
+        onClick={toggleEquineVideo}
+        aria-label={equineVideoPlaying ? 'Pause video' : 'Play video'}
+      >
+        {equineVideoPlaying ? (
+          <>
+            <Pause size={17} />
+            <span>PAUSE</span>
+          </>
+        ) : (
+          <>
+            <Play size={17} />
+            <span>PLAY</span>
+          </>
+        )}
+      </button>
+
+    </div>
+
+  </div>
+
+  {/* SERVICES */}
+
+  <div className="equine-services-section">
+
+    <div className="equine-section-heading">
+      <p className="eyebrow">WHAT WE OFFER</p>
+      <h3>THE EQUINE EXPERIENCE.</h3>
+    </div>
+
+    <div className="equine-services-grid">
+
+      <div className="equine-service-card">
+        <GraduationCap className="equine-service-icon" />
+
+        <h4>Riding & Training</h4>
+
+        <p>
+          Progressive coaching for beginners, juniors,
+          and experienced riders.
+        </p>
+      </div>
+
+      <div className="equine-service-card">
+        <HeartPulse className="equine-service-icon" />
+
+        <h4>Horse Care</h4>
+
+        <p>
+          Boarding, grooming, veterinary and farrier
+          services, with daily welfare standards.
+        </p>
+      </div>
+
+      <div className="equine-service-card">
+        <Trophy className="equine-service-icon" />
+
+        <h4>Sport & Performance</h4>
+
+        <p>
+          Show jumping, dressage, and endurance
+          for horse and rider.
+        </p>
+      </div>
+
+      <div className="equine-service-card">
+        <CalendarDays className="equine-service-icon" />
+
+        <h4>Events & Experiences</h4>
+
+        <p>
+          Equestrian competitions, private gatherings,
+          and community experiences.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+  {/* DESTINATIONS */}
+
+  <div className="equine-destinations-section">
+
+    <div className="equine-section-heading">
+      <p className="eyebrow">WHERE TO FIND US</p>
+      <h3>OUR DESTINATIONS.</h3>
+    </div>
+
+    <div className="equine-destinations-grid">
+
+      <div className="equine-destination-card">
+
+        <MapPin className="equine-location-icon" />
+
+        <span className="eyebrow">NEW CAIRO · EGYPT</span>
+
+        <h4>Platinum Club</h4>
+
+        <p>
+          Everyday riding, professional training,
+          and equestrian competitions for riders
+          at different levels.
+        </p>
+
+      </div>
+
+      <div className="equine-destination-card">
+
+        <MapPin className="equine-location-icon" />
+
+        <span className="eyebrow">NORTH COAST · EGYPT</span>
+
+        <h4>Amwaj</h4>
+
+        <p>
+          Beach riding, beachside competitions,
+          and relaxed coastal experiences for
+          riders and guests.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
           {/* Regional Presence Block */}
           <section className="regional-presence-section section-padding" style={{ padding: '4rem 2rem', background: 'rgba(255, 255, 255, 0.02)', borderTop: '1px solid rgba(255, 255, 255, 0.06)' }} id="regional">
             <div className="section-topline">
@@ -964,9 +1304,21 @@ function App() {
                 PLACES TO PARTICIPATE. CONNECT. <em>BELONG.</em>
               </h2>
             </div>
+<div className="projects-group-heading">
+  <span className="eyebrow">01 / PROJECT SUBMISSIONS</span>
+  <h3>SUBMITTED PROJECTS</h3>
+  <p>
+    Selected projects submitted across sports, clubs, and
+    community development.
+  </p>
+</div>
 
             <div className="projects-accordion-list">
-              {projects.map((project) => (
+              {projects
+  .filter((project) =>
+    ['platinum', 'midan', 'kafd', 'uhc'].includes(project.id)
+  )
+  .map((project) => (
                 <div className="project-item" key={project.id}>
                   <button
                     type="button"
@@ -984,34 +1336,27 @@ function App() {
                     </span>
                   </button>
 
-                  <AnimatePresence initial={false}>
-                    {activeProject === project.id && (
-                      <motion.div
-                        className="project-expanded-body"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.35 }}
-                      >
-                        {project.status && (
-                          <span className="project-status">{project.status}</span>
-                        )}
-                        {project.headline && <h3>{project.headline}</h3>}
-                        {project.description && (
-                          <p className="proj-desc">{project.description}</p>
-                        )}
-                        {project.video && (
-                          <button
-                            type="button"
-                            className="button button-light"
-                            onClick={() => setActiveModal('equine')}
-                          >
-                            <span>▶</span> Watch Video
-                          </button>
-                        )}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                 <AnimatePresence initial={false}>
+  {activeProject === project.id && (
+    <motion.div
+      className="project-expanded-body"
+      initial={{ height: 0, opacity: 0 }}
+      animate={{ height: 'auto', opacity: 1 }}
+      exit={{ height: 0, opacity: 0 }}
+      transition={{ duration: 0.35 }}
+    >
+      {project.status && (
+        <span className="project-status">{project.status}</span>
+      )}
+
+      {project.headline && <h3>{project.headline}</h3>}
+
+      {project.description && (
+        <p className="proj-desc">{project.description}</p>
+      )}
+    </motion.div>
+  )}
+</AnimatePresence>
                 </div>
               ))}
             </div>
@@ -1062,6 +1407,12 @@ function App() {
                 </motion.div>
               ))}
             </div>
+
+            <p className="project-submission-note">
+              Submitted projects do not imply that a project has
+              been awarded or completed.
+            </p>
+
           </section>
 
           {/* Let's Connect Block Added (15 / LET'S CONNECT) */}
@@ -1115,15 +1466,19 @@ function App() {
               <span>COMPANY PROFILE 2026</span>
             </div>
             <div className="company-profile-content" style={{ marginBottom: '2rem' }}>
-              <p className="eyebrow">NONAMI / SPORTS MANAGEMENT · DEVELOPMENT · HOSPITALITY</p>
+              <p className="eyebrow">
+  NONAMI / SPORTS MANAGEMENT · HOSPITALITY · REAL ESTATE DEVELOPMENT
+</p>
               <h2>
                 Nurturing places.
                 <br />
                 Connecting <em>People</em>
               </h2>
               <p className="about-lead" style={{ maxWidth: '700px', marginTop: '1rem' }}>
-                We don't just develop places — we create communities around them. Explore our integrated vision across Sports Management, Development, and Hospitality supported by conceptual brand imagery.
-              </p>
+  We don't just develop places — we create communities around them.
+  Explore our integrated expertise across Sports Management,
+  Hospitality, and Real Estate Development.
+</p>
             </div>
             <a
               href="/Downloads/NONAMI-Company-Profile.pdf"
@@ -1212,18 +1567,18 @@ function App() {
                 <label>
                   <span>AREA OF INTEREST *</span>
                   <select
-                    name="interest"
-                    value={formData.interest}
-                    onChange={handleChange}
-                    required
-                  >
-                    <option value="" disabled>Select an area</option>
-                    <option value="Sports Management & Development">Sports Management & Development</option>
-                    <option value="Hospitality">Hospitality</option>
-                    <option value="Development Management">Development Management</option>
-                    <option value="Partnerships & Collaborations">Partnerships & Collaborations</option>
-                    <option value="General Enquiry">General Enquiry</option>
-                  </select>
+  name="interest"
+  value={formData.interest}
+  onChange={handleChange}
+  required
+>
+  <option value="" disabled>Select an area</option>
+  <option value="Sports Management">Sports Management</option>
+  <option value="Hospitality">Hospitality</option>
+  <option value="Real Estate Development">Real Estate Development</option>
+  <option value="Partnerships & Collaborations">Partnerships & Collaborations</option>
+  <option value="General Enquiry">General Enquiry</option>
+</select>
                 </label>
 
                 <label>
