@@ -2179,7 +2179,7 @@ section {
   z-index: -3;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   opacity: .42;
   filter: saturate(.72);
 }
@@ -2351,7 +2351,7 @@ section {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   z-index: -2;
 }
@@ -2491,7 +2491,7 @@ section {
   width: 100% !important;
   height: 100% !important;
   max-width: none !important;
-  object-fit: cover !important;
+  object-fit: contain!important;
   object-position: center !important;
   z-index: -2 !important;
   opacity: 1 !important;
@@ -3693,7 +3693,7 @@ section {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
 }
 
@@ -3912,7 +3912,7 @@ section {
   display: block;
   width: 100% !important;
   height: 100% !important;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
 }
 
@@ -3972,7 +3972,7 @@ section {
   display: block;
   width: 100% !important;
   height: 100% !important;
-  object-fit: cover;
+ object-fit: contain;
 }
 /* EQUINE - FORCE DARK THEME EVERYWHERE */
 
