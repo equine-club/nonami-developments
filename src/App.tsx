@@ -294,7 +294,22 @@ const toggleEquineVideo = () => {
           />
         </motion.a>
 
-
+        {/* Mobile Menu Toggle */}
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+          onClick={() => {
+            setMenuOpen((prev) => !prev)
+            setAboutMenuOpen(false)
+          }}
+        >
+          <span>{menuOpen ? 'CLOSE' : 'MENU'}</span>
+          <span className="menu-toggle-icon">
+            {menuOpen ? '✕' : '☰'}
+          </span>
+        </button>
 
         <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`}>
 
