@@ -153,11 +153,9 @@ video {
 }
 
 .main-nav a {
- position: sticky !important;
-top: 0;
+  position: relative;
   display: flex;
   align-items: center;
-
   padding: 10px 0;
 
   color: rgba(255,255,255,.88);
@@ -278,11 +276,10 @@ top: 0;
 ===================================================== */
 
 section {
- position: sticky !important;
-top: 0;
+  position: relative;
   width: 100%;
+  scroll-margin-top: 100px;
 }
-
 .section-padding {
   padding: 120px 8%;
 }
@@ -1765,7 +1762,8 @@ top: 0;
   }
 
   .site-header {
-  min-height: auto !important;
+  min-height: 88px;
+box-sizing: border-box;
   padding: 8px 18px 10px !important;
 }
 
@@ -1773,15 +1771,15 @@ top: 0;
   padding-top: 165px !important;
 }
   .brand-logo {
-    width: 165px !important;
-    min-width: 165px !important;
+   width: 260px;
+min-width: 180px;
     max-width: 165px !important;
   }
 
   .brand-logo img {
-    height: 48px !important;
-    max-height: 48px !important;
-  }
+   width: 100%;
+height: 65px;
+object-fit: contain;}
 
   .hero {
     min-height: 90vh;
@@ -2369,7 +2367,10 @@ top: 0;
 
 @media (max-width: 768px) {
   .hero-video {
-    object-position: center;
+    width: 100%;
+    height: 100%;
+    object-fit: contain !important;
+    object-position: center center;
   }
 }
 /* =====================================================
@@ -3165,6 +3166,10 @@ top: 0;
   height: 100%;
   object-fit: contain;
   object-position: center;
+  background-color: #171919;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 @media (max-width: 768px) {
@@ -3235,23 +3240,24 @@ top: 0;
 /* Full screen width video */
 
 .hospitality-loop {
-  position: relative;
-  width: 100vw !important;
-  max-width: none !important;
-  height: 85vh !important;
-  min-height: 500px;
-  margin-left: calc(50% - 50vw) !important;
-  overflow: hidden;
-}
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    overflow: hidden;
+  }
 
-.hospitality-loop video {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-  min-height: 0 !important;
-  object-fit: cover !important;
-  object-position: center;
-}
+  .hospitality-loop video {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+    object-position: center;
+    background: #171919;
+  }
 
 .hospitality-expander {
   color: #fff;
@@ -3661,8 +3667,11 @@ top: 0;
   height: 100%;
   object-fit: contain;
   object-position: center;
+  background-color: #171919;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
-
 .equine-video-control {
   position: absolute;
   bottom: 1.5rem;
@@ -3876,10 +3885,14 @@ top: 0;
 
 .equine-video {
   display: block;
-  width: 100% !important;
-  height: 100% !important;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   object-position: center;
+  background-color: #171919;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 /* MOBILE */
@@ -3935,10 +3948,11 @@ top: 0;
 }
 .equine-video {
   display: block;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover;
-  background: #000;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background-color: #171919;
   border: none;
   border-radius: 0;
   box-shadow: none;
@@ -5113,14 +5127,14 @@ top: 0;
 
 .equine-video {
   display: block;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   object-position: center;
-  background-color: #000 !important;
-  border: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
+  background-color: #171919;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 /* NONAMI - Neutral Regional Map */
 
@@ -5317,5 +5331,43 @@ top: 0;
     width: 12px;
     height: 12px;
     min-width: 12px;
+
+  }
+}
+/* NONAMI - ALL LANDSCAPE VIDEOS MOBILE FIX */
+
+@media (max-width: 768px) {
+
+  /* All regular videos */
+  video {
+    max-width: 100%;
+    object-fit: contain !important;
+    object-position: center center !important;
+  }
+
+  /* Hero videos */
+  .hero-video,
+  .hero-video-background video {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+  }
+
+  /* Equine landscape video */
+  .equine-video-wrapper {
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #171919;
+  }
+
+  .equine-video {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
   }
 }
