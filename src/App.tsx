@@ -118,7 +118,13 @@ function App() {
   const shouldReduceMotion = useReducedMotion()
   const equineVideoRef = useRef<HTMLVideoElement | null>(null)
 const [equineVideoPlaying, setEquineVideoPlaying] = useState(false)
+const [heroVideoIndex, setHeroVideoIndex] = useState(0)
 
+const heroVideos = [
+  '/NONAMI_Post1.mp4',
+  '/NONAMI_Post2.mp4',
+  '/NONAMI_Post3.mp4',
+]
 const toggleEquineVideo = () => {
   const video = equineVideoRef.current
 
@@ -409,44 +415,41 @@ const toggleEquineVideo = () => {
 
       <main>
         <section className="hero" id="home">
-            <div
-              className="hero-image"
-              style={{
-                backgroundImage: `linear-gradient(90deg, rgba(28, 28, 28, 0.88) 0%, rgba(28, 28, 28, 0.48) 55%, rgba(28, 28, 28, 0.18) 100%), url('/WhatsApp Image 2026-11-03 at 1.07.05 PM (2).jpeg')`,
-              }}
-            />
 
-           <div className="hero-content">
- <h1 className="hero-title-refined">
-  <span>NURTURING PLACES.</span>
-  <span>CONNECTING</span>
-  <span className="hero-accent">PEOPLE</span>
-</h1>
-
-  <p className="hero-statement">
-    We don't just develop places — we create communities around them.
-  </p>
-
-  <p className="hero-subtext">
-  01 SPORTS MANAGEMENT · 02 HOSPITALITY · 03 REAL ESTATE DEVELOPMENT
-</p>
-
-  <div className="hero-actions">
-    <button
-      type="button"
-      className="button button-outline-light"
-      onClick={() => scrollTo('projects')}
+  {/* Hero Video Background */}
+  <div className="hero-video-background">
+    <video
+      key={heroVideoIndex}
+      autoPlay
+      muted
+      playsInline
+      preload="auto"
+      onEnded={() => {
+        setHeroVideoIndex(
+          (prev) => (prev + 1) % heroVideos.length
+        )
+      }}
     >
-      EXPLORE OUR COMMUNITIES <span>↓</span>
-    </button>
+      <source
+        src={heroVideos[heroVideoIndex]}
+        type="video/mp4"
+      />
+    </video>
   </div>
-</div>
 
-            <div className="hero-bottom">
-              <span>Egypt · Saudi Arabia · UAE · Libya</span>
-              <span>Review Edition / 9 November 2026</span>
-            </div>
-          </section>
+  {/* Video Overlay */}
+  <div className="hero-video-overlay" />
+
+  {/* Hero Content */}
+ 
+
+  {/* Hero Bottom */}
+  <div className="hero-bottom">
+    <span>Egypt · Saudi Arabia · UAE · Libya</span>
+    <span>Review Edition / 9 November 2026</span>
+  </div>
+
+</section>
 
           <section className="about-section section-padding" id="about">
             <div className="section-topline">
@@ -631,9 +634,7 @@ and generate long-term value.                  </p>
 
   <p className="eyebrow">SHARED VISION. COMPLEMENTARY EXPERTISE.</p>
 
-  <h2>
-    PEOPLE BEHIND <em>SUCCESS.</em>
-  </h2>
+  <h2>People Behind Success.</h2>
 </div>
 
 <div className="founders-grid">
@@ -649,7 +650,7 @@ and generate long-term value.                  </p>
     <div className="founder-info">
       <div>
         <h3>GASSER BAHGAT</h3>
-        <span>Board Member</span>
+<span>Chairman</span>
       </div>
     </div>
 
@@ -672,7 +673,7 @@ and generate long-term value.                  </p>
     <div className="founder-info">
       <div>
         <h3>HALA GOMAA</h3>
-        <span>Chief Development Officer</span>
+<span>Board Member</span>
       </div>
     </div>
 
@@ -1262,52 +1263,88 @@ and generate long-term value.                  </p>
 
 </section>
           {/* Regional Presence Block */}
-          <section className="regional-presence-section section-padding" style={{ padding: '4rem 2rem', background: 'rgba(255, 255, 255, 0.02)', borderTop: '1px solid rgba(255, 255, 255, 0.06)' }} id="regional">
-            <div className="section-topline">
-              <span>12 / REGIONAL PRESENCE</span>
-              <span>CONNECTING PEOPLE. ACROSS THE REGION.</span>
-            </div>
+          <div className="regional-map-wrapper">
+  <div
+    className="regional-map-graphic"
+    role="group"
+    aria-label="Approximate NONAMI project and destination locations"
+  >
+    <img
+      src="/WhatsApp Image 2026-11-08 at 11.13.52 AM.jpeg"
+      alt="Neutral regional map showing approximate project and destination locations across Libya, Egypt and Saudi Arabia"
+      loading="lazy"
+    />
 
-            <h2 style={{ fontSize: '2rem', margin: '1rem 0 1.5rem 0' }}>
-              CONNECTING PEOPLE. <br /><em>ACROSS THE REGION.</em>
-            </h2>
-            <p className="about-lead" style={{ fontSize: '1.05rem', lineHeight: '1.7', marginBottom: '3rem', maxWidth: '800px' }}>
-              NONAMI brings together sports management, development, and hospitality expertise across Egypt, Saudi Arabia, the UAE, and Libya.<br /><br />
-              Our regional work connects thoughtful planning, strong partnerships, and people-centered experiences with the ambitions of each destination.
-            </p>
+    <div className="regional-map-pins" aria-hidden="true">
+      {[
+        { name: 'Al Ahly Benghazi', country: 'Libya', left: '27%', top: '45%' },
+        { name: 'Amwaj', country: 'North Coast, Egypt', left: '39%', top: '37%' },
+        { name: 'Platinum Club', country: 'New Cairo, Egypt', left: '42%', top: '46%' },
+        { name: 'KAFD Club', country: 'Saudi Arabia', left: '63%', top: '65%' },
+        { name: 'Midan Club', country: 'Saudi Arabia', left: '68%', top: '59%' },
+      ].map((location) => (
+        <div
+          className="regional-map-pin"
+          key={location.name}
+          style={{
+            left: location.left,
+            top: location.top,
+          }}
+        >
+          <span className="regional-map-pin__dot" />
+          <span className="regional-map-pin__label">
+            {location.name}
+          </span>
+        </div>
+      ))}
+    </div>
+  </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.5rem', marginBottom: '3rem' }}>
-              <div style={{ padding: '1.5rem', background: 'rgba(255,255,255,0.02)', borderLeft: '2px solid rgba(255,255,255,0.3)' }}>
-                <h3 style={{ fontSize: '1.2rem', margin: 0 }}>EGYPT</h3>
-              </div>
-              <div style={{ padding: '1.5rem', background: 'rgba(255,255,255,0.02)', borderLeft: '2px solid rgba(255,255,255,0.3)' }}>
-                <h3 style={{ fontSize: '1.2rem', margin: 0 }}>SAUDI ARABIA</h3>
-              </div>
-              <div style={{ padding: '1.5rem', background: 'rgba(255,255,255,0.02)', borderLeft: '2px solid rgba(255,255,255,0.3)' }}>
-                <h3 style={{ fontSize: '1.2rem', margin: 0 }}>UNITED ARAB EMIRATES</h3>
-              </div>
-              <div style={{ padding: '1.5rem', background: 'rgba(255,255,255,0.02)', borderLeft: '2px solid rgba(255,255,255,0.3)' }}>
-                <h3 style={{ fontSize: '1.2rem', margin: 0 }}>LIBYA</h3>
-              </div>
-            </div>
+  <ul
+    className="regional-location-list"
+    aria-label="NONAMI project and destination locations"
+  >
+    <li>
+      <span className="regional-location-dot" />
+      <div>
+        <strong>Platinum Club</strong>
+        <span>New Cairo, Egypt</span>
+      </div>
+    </li>
+    <li>
+      <span className="regional-location-dot" />
+      <div>
+        <strong>Amwaj</strong>
+        <span>North Coast, Egypt</span>
+      </div>
+    </li>
+    <li>
+      <span className="regional-location-dot" />
+      <div>
+        <strong>Midan Club</strong>
+        <span>Saudi Arabia</span>
+      </div>
+    </li>
+    <li>
+      <span className="regional-location-dot" />
+      <div>
+        <strong>KAFD Club</strong>
+        <span>Saudi Arabia</span>
+      </div>
+    </li>
+    <li>
+      <span className="regional-location-dot" />
+      <div>
+        <strong>Al Ahly Benghazi</strong>
+        <span>Benghazi, Libya</span>
+      </div>
+    </li>
+  </ul>
 
-            <div className="regional-map-graphic">
-  <img
-    src="/WhatsApp Image 2026-11-08 at 11.13.52 AM.jpeg"
-    alt="NONAMI Regional Presence Map"
-    loading="lazy"
-    style={{
-      display: 'block',
-      width: '100%',
-      height: 'auto',
-      maxHeight: 'none',
-      objectFit: 'contain',
-      borderRadius: '4px'
-    }}
-  />
+  <p className="regional-map-note">
+    Approximate project and destination locations. This map does not indicate office locations.
+  </p>
 </div>
-          </section>
-
           <section className="projects-section section-padding" id="projects">
             <div className="section-topline">
               <span>13 / OUR PROJECTS & COMMUNITIES</span>
