@@ -108,12 +108,12 @@ video {
 }
 
 .site-header.is-scrolled {
-  background: rgba(15,17,17,.20);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(23, 25, 25, 0.97) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 
-  border-bottom-color: rgba(2,196,206,.16);
-  box-shadow: 0 5px 25px rgba(0,0,0,.08);
+  border-bottom: 1px solid rgba(2, 196, 206, 0.22);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
 }
 
 /* Logo */
@@ -2090,11 +2090,12 @@ object-fit: contain;}
   -webkit-backdrop-filter: blur(5px);
 }
 .site-header.is-scrolled {
-  background: rgba(12, 15, 15, .78);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom-color: rgba(2,196,206,.24);
-  box-shadow: 0 12px 35px rgba(0,0,0,.2);
+  background: rgba(23, 25, 25, 0.97) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border-bottom: 1px solid rgba(2, 196, 206, 0.22);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
 }
 .brand-logo { width: clamp(150px, 19vw, 260px); min-width: 150px; }
 .brand-logo img { height: 64px; object-fit: contain; }
@@ -2395,9 +2396,12 @@ object-fit: contain;}
 }
 
 .site-header.is-scrolled {
-  background: rgba(10, 13, 13, .88) !important;
-  border-bottom-color: rgba(2,196,206,.25) !important;
-  box-shadow: 0 8px 35px rgba(0,0,0,.18) !important;
+  background: rgba(23, 25, 25, 0.97) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border-bottom: 1px solid rgba(2, 196, 206, 0.22);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
 }
 
 .brand-logo {
@@ -5369,5 +5373,77 @@ object-fit: contain;}
     width: 100% !important;
     height: 100% !important;
     object-fit: contain !important;
+  }
+}
+/* EQUINE VIDEO - FULL WIDTH ON MOBILE */
+
+@media (max-width: 768px) {
+  .equine-video-wrapper {
+    position: relative !important;
+    width: 100vw !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 16 / 9;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
+    padding: 0 !important;
+    overflow: hidden;
+    background: #171919;
+  }
+
+  .equine-video {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center;
+  }
+}
+html {
+  scroll-padding-top: 100px;
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    min-height: 72px;
+    padding: 0 4%;
+  }
+
+  .site-header.is-scrolled {
+    background: rgba(23, 25, 25, 0.98) !important;
+  }
+
+  section:not(.hero) {
+    scroll-margin-top: 80px;
+  }
+}
+/* EQUINE VIDEO - FULL SCREEN WIDTH DESKTOP */
+
+@media (min-width: 769px) {
+  .equine-video-wrapper {
+    position: relative !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 16 / 9 !important;
+
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+
+    margin: 40px 0 !important;
+    padding: 0 !important;
+
+    overflow: hidden !important;
+    background: #171919 !important;
+  }
+
+  .equine-video-wrapper .equine-video {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
   }
 }
