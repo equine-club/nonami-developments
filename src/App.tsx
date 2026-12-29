@@ -121,9 +121,9 @@ const [equineVideoPlaying, setEquineVideoPlaying] = useState(false)
 const [heroVideoIndex, setHeroVideoIndex] = useState(0)
 
 const heroVideos = [
-  '/NONAMI_Post1.mp4',
-  '/NONAMI_Post2.mp4',
-  '/NONAMI_Post3.mp4',
+  '/NONAMI_Post1 (1).mp4',
+  '/NONAMI_Post2 (1).mp4',
+  '/NONAaMI_PosSt3.mp4',
 ]
 const toggleEquineVideo = () => {
   const video = equineVideoRef.current
@@ -1263,7 +1263,7 @@ and generate long-term value.                  </p>
 
 </section>
           {/* Regional Presence Block */}
-          <div className="regional-map-wrapper">
+         <div className="regional-map-wrapper" id="regional">
   <div
     className="regional-map-graphic"
     role="group"
@@ -1352,13 +1352,13 @@ and generate long-term value.                  </p>
             </div>
 
             <div className="projects-heading">
-              <h2>
-                PLACES TO PARTICIPATE. CONNECT. <em>BELONG.</em>
-              </h2>
-            </div>
+  <h2>
+    SUBMITTED PROJECTS
+  </h2>
+</div>
+
 <div className="projects-group-heading">
-  <span className="eyebrow">01 / PROJECT SUBMISSIONS</span>
-  <h3>SUBMITTED PROJECTS</h3>
+  
   <p>
     Selected projects submitted across sports, clubs, and
     community development.
@@ -1483,29 +1483,36 @@ and generate long-term value.                  </p>
             </p>
 
             <div style={{ marginBottom: '3rem' }}>
-              <a href="mailto:info@thisisnonami.com" className="contact-email" style={{ fontSize: '1.5rem', fontWeight: 'bold', textDecoration: 'underline' }}>
-                info@thisisnonami.com
-              </a>
-            </div>
+              <div className="lets-connect-footer-row">
+  <a
+    href="mailto:info@thisisnonami.com"
+    className="contact-email"
+  >
+    info@thisisnonami.com
+  </a>
 
-            <div className="company-profile-content" style={{ marginTop: '2rem', padding: '2rem 0', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-              <p className="footer-tagline" style={{ fontSize: '1.2rem', fontStyle: 'italic', marginBottom: '1.5rem' }}>Nurturing places. Connecting People</p>
-              <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
-                <a href="https://www.instagram.com/thisisnonami/" target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram" className="social-icon-link" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '34px', height: '34px', color: 'inherit', textDecoration: 'none' }}>
-                  <SocialIcon name="instagram" />
-                </a>
-                <a href="https://www.facebook.com/share/19mcTUhbzh/" target="_blank" rel="noreferrer" aria-label="Facebook" title="Facebook" className="social-icon-link" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '34px', height: '34px', color: 'inherit', textDecoration: 'none' }}>
-                  <SocialIcon name="facebook" />
-                </a>
-                <a href="https://www.linkedin.com/company/thisisnonami/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn" className="social-icon-link">
-  <SocialIcon name="linkedin" />
-</a>
+  <p className="footer-tagline">
+    Nurturing places. Connecting People
+  </p>
 
-<a href="https://www.youtube.com/@thisisnonami" target="_blank" rel="noreferrer" aria-label="YouTube" title="YouTube" className="social-icon-link">
-  <SocialIcon name="youtube" />
-</a>
-                
-              </div>
+  <div className="lets-connect-socials">
+    <a href="https://www.instagram.com/thisisnonami/" target="_blank" rel="noreferrer" aria-label="Instagram" className="social-icon-link">
+      <SocialIcon name="instagram" />
+    </a>
+
+    <a href="https://www.facebook.com/share/19mcTUhbzh/" target="_blank" rel="noreferrer" aria-label="Facebook" className="social-icon-link">
+      <SocialIcon name="facebook" />
+    </a>
+
+    <a href="https://www.linkedin.com/company/thisisnonami/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="social-icon-link">
+      <SocialIcon name="linkedin" />
+    </a>
+
+    <a href="https://www.youtube.com/@thisisnonami" target="_blank" rel="noreferrer" aria-label="YouTube" className="social-icon-link">
+      <SocialIcon name="youtube" />
+    </a>
+  </div>
+</div>
             </div>
           </section>
 
